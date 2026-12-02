@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [1.5.2](https://github.com/zonneplan/open-telemetry-js/compare/v1.5.1...v1.5.2) (2026-12-02)
+
+### Bug Fixes
+
+* **ci:** harden release workflow ([ff19b6e](https://github.com/zonneplan/open-telemetry-js/commit/ff19b6e2aee038537ea39a1bf63543f56cf084c9))
+* **docker-compose:** bind local stack to loopback only ([15d8827](https://github.com/zonneplan/open-telemetry-js/commit/15d88279a6adebd1b2238cc5f1a5ffb991fe87dc))
+
 ## [1.5.1](https://github.com/zonneplan/open-telemetry-js/compare/v1.5.0...v1.5.1) (2026-11-17)
 
 ## [1.5.0](https://github.com/zonneplan/open-telemetry-js/compare/v1.4.1...v1.5.0) (2026-09-29)
