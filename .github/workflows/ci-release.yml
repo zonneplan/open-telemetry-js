@@ -5,6 +5,7 @@ on: workflow_dispatch
 permissions:
   id-token: write
   contents: write
+  packages: write
 
 concurrency:
   group: release
@@ -68,6 +69,28 @@ jobs:
               echo "$spec is already published, skipping"
             else
               npx nx run "$project:publish"
+            fi
+          done
+
+      # Publish the same versions to GitHub Packages, using a separate npm config so
+      # the npm registry publish above keeps using its own registry and credentials
+      - name: Publish packages to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/github-packages.npmrc"
+          {
+            echo "@zonneplan:registry=https://npm.pkg.github.com/"
+            echo '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}'
+          } > "$NPM_CONFIG_USERCONFIG"
+
+          for project in open-telemetry-node open-telemetry-nest open-telemetry-zonneplan; do
+            spec=$(node -p "const p = require('./packages/$project/package.json'); p.name + '@' + p.version")
+            if [ -n "$(npm view "$spec" version 2> /dev/null)" ]; then
+              echo "$spec is already published to GitHub Packages, skipping"
+            else
+              npx nx run "$project:build"
+              (cd "packages/$project/dist" && npm publish)
             fi
           done
 
