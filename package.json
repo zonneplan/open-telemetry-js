@@ -14,7 +14,7 @@
     "@nestjs/core": "^11.2.9",
     "@nestjs/platform-express": "^11.2.9",
     "@nx/devkit": "23.3.1",
-    "axios": "^1.21.0",
+    "axios": "^1.22.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
     "tslib": "^2.9.1"
